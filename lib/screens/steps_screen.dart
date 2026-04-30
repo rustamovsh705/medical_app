@@ -1,16 +1,89 @@
 import 'package:flutter/material.dart';
 import 'package:mediapp/utils/const.dart';
+import 'dart:async';
+import 'package:pedometer/pedometer.dart';
+import 'package:permission_handler/permission_handler.dart';
 import 'package:mediapp/widgets/custom_clipper.dart';
 import 'package:mediapp/widgets/grid_item.dart';
 import 'package:mediapp/widgets/progress_vertical.dart';
+import 'package:mediapp/utils/storage_service.dart';
 
-class StepsScreen extends StatelessWidget {
+class StepsScreen extends StatefulWidget {
   final String steps;
 
   const StepsScreen({Key? key, required this.steps}) : super(key: key);
 
   @override
+  _StepsScreenState createState() => _StepsScreenState();
+}
+
+class _StepsScreenState extends State<StepsScreen> {
+  double _weight = 70.0;
+  double _height = 170.0;
+  late String _currentSteps;
+  StreamSubscription<StepCount>? _stepSubscription;
+
+  @override
+  void initState() {
+    super.initState();
+    _currentSteps = widget.steps;
+    _loadData();
+    _initPedometer();
+  }
+
+  @override
+  void dispose() {
+    _stepSubscription?.cancel();
+    super.dispose();
+  }
+
+  void onStepCount(StepCount event) {
+    setState(() {
+      _currentSteps = event.steps.toString();
+    });
+  }
+
+  void onStepCountError(error) {
+    print('Pedometer Error: $error');
+    // Fallback to mock steps for AVD emulator testing
+    int mockSteps = int.tryParse(_currentSteps) ?? 750;
+    Timer.periodic(Duration(seconds: 2), (timer) {
+      if (!mounted) {
+        timer.cancel();
+        return;
+      }
+      mockSteps += 15;
+      setState(() {
+        _currentSteps = mockSteps.toString();
+      });
+    });
+  }
+
+  Future<void> _initPedometer() async {
+    if (await Permission.activityRecognition.request().isGranted) {
+      _stepSubscription = Pedometer.stepCountStream.listen(onStepCount, onError: onStepCountError);
+    } else {
+      setState(() {
+        _currentSteps = 'Denied';
+      });
+    }
+  }
+
+  Future<void> _loadData() async {
+    final data = await StorageService.loadUserData();
+    setState(() {
+      _height = data['height'] ?? 170.0;
+      _weight = data['weight'] ?? 70.0;
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
+    int currentStepsInt = int.tryParse(_currentSteps) ?? 0;
+    double kcalPerStep = (_weight * 0.0005) + 0.005;
+    double totalKcal = currentStepsInt * kcalPerStep;
+    double distanceKm = currentStepsInt * _height * 0.414 / 100000;
+
     double statusBarHeight = MediaQuery.of(context).padding.top;
 
     // For Grid Layout
@@ -102,7 +175,7 @@ class StepsScreen extends StatelessWidget {
                               mainAxisAlignment: MainAxisAlignment.start,
                               textBaseline: TextBaseline.alphabetic,
                               children: <Widget>[
-                                Text(steps,
+                                Text(_currentSteps,
                                     style: TextStyle(
                                         fontSize: 48,
                                         fontWeight: FontWeight.w900,
@@ -266,7 +339,7 @@ class StepsScreen extends StatelessWidget {
                           return GridItem(
                               status: "Distance",
                               time: "Today",
-                              value: "5.2",
+                              value: distanceKm.toStringAsFixed(2),
                               unit: "km",
                               color: Colors.blueAccent,
                               image: null,
@@ -276,7 +349,7 @@ class StepsScreen extends StatelessWidget {
                           return GridItem(
                               status: "Calories",
                               time: "Burned",
-                              value: "320",
+                              value: totalKcal.toStringAsFixed(0),
                               unit: "kcal",
                               color: Constants.darkOrange,
                               image: null,

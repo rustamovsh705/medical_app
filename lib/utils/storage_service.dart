@@ -25,4 +25,17 @@ class StorageService {
     // Return empty list if no data is found
     return [];
   }
+
+  static Future<void> saveUserData(double height, double weight) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setDouble('user_height', height);
+    await prefs.setDouble('user_weight', weight);
+  }
+
+  static Future<Map<String, double>> loadUserData() async {
+    final prefs = await SharedPreferences.getInstance();
+    final double height = prefs.getDouble('user_height') ?? 170.0; // default
+    final double weight = prefs.getDouble('user_weight') ?? 70.0;  // default
+    return {'height': height, 'weight': weight};
+  }
 }

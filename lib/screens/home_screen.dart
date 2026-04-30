@@ -8,6 +8,7 @@ import 'package:mediapp/models/medication.dart';
 import 'package:mediapp/utils/storage_service.dart';
 import 'package:mediapp/screens/add_medication_screen.dart';
 import 'package:mediapp/screens/steps_screen.dart';
+import 'package:mediapp/screens/profile_form_screen.dart';
 import 'dart:async';
 import 'package:pedometer/pedometer.dart';
 import 'package:permission_handler/permission_handler.dart';
@@ -149,10 +150,18 @@ class _HomeScreenState extends State<HomeScreen> {
                         ),
                       ),
                     ),
-                    CircleAvatar(
-                      radius: 26.0,
-                      backgroundImage: AssetImage(
-                        'assets/icons/profile_picture.png',
+                    GestureDetector(
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(builder: (context) => ProfileFormScreen()),
+                        );
+                      },
+                      child: CircleAvatar(
+                        radius: 26.0,
+                        backgroundImage: AssetImage(
+                          'assets/icons/profile_picture.png',
+                        ),
                       ),
                     ),
                   ],
