@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:mediapp/screens/detail_screen.dart';
-import 'package:mediapp/utils/const.dart';
-import 'package:mediapp/widgets/custom_clipper.dart';
+import 'package:medical_app/screens/detail_screen.dart';
+import 'package:medical_app/utils/const.dart';
+import 'package:medical_app/widgets/custom_clipper.dart';
 
 class CardMain extends StatelessWidget {
   final ImageProvider image;

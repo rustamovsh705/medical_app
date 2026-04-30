@@ -1,4 +1,4 @@
-package com.example.mediapp
+package uz.rustamov.medical_app
 
 import io.flutter.embedding.android.FlutterActivity
 

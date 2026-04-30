@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
-import 'package:mediapp/utils/const.dart';
+import 'package:medical_app/utils/const.dart';
 import 'dart:async';
 import 'package:pedometer/pedometer.dart';
 import 'package:permission_handler/permission_handler.dart';
-import 'package:mediapp/widgets/custom_clipper.dart';
-import 'package:mediapp/widgets/grid_item.dart';
-import 'package:mediapp/widgets/progress_vertical.dart';
-import 'package:mediapp/utils/storage_service.dart';
+import 'package:medical_app/widgets/custom_clipper.dart';
+import 'package:medical_app/widgets/grid_item.dart';
+import 'package:medical_app/widgets/progress_vertical.dart';
+import 'package:medical_app/utils/storage_service.dart';
+import 'package:medical_app/l10n/app_localizations.dart';
 
 class StepsScreen extends StatefulWidget {
   final String steps;
@@ -52,7 +53,7 @@ class _StepsScreenState extends State<StepsScreen> {
         timer.cancel();
         return;
       }
-      mockSteps += 15;
+      mockSteps += 50;
       setState(() {
         _currentSteps = mockSteps.toString();
       });
@@ -72,9 +73,10 @@ class _StepsScreenState extends State<StepsScreen> {
   Future<void> _loadData() async {
     final data = await StorageService.loadUserData();
     setState(() {
-      _height = data['height'] ?? 170.0;
-      _weight = data['weight'] ?? 70.0;
+      _height = (data['height'] == null || data['height'] == 0.0) ? 170.0 : data['height']!;
+      _weight = (data['weight'] == null || data['weight'] == 0.0) ? 70.0 : data['weight']!;
     });
+    print('StepsScreen: Loaded Height: $_height, Weight: $_weight');
   }
 
   @override
@@ -83,6 +85,8 @@ class _StepsScreenState extends State<StepsScreen> {
     double kcalPerStep = (_weight * 0.0005) + 0.005;
     double totalKcal = currentStepsInt * kcalPerStep;
     double distanceKm = currentStepsInt * _height * 0.414 / 100000;
+    
+    print('StepsScreen: Steps: $currentStepsInt, Distance: $distanceKm, Kcal: $totalKcal');
 
     double statusBarHeight = MediaQuery.of(context).padding.top;
 
@@ -162,7 +166,7 @@ class _StepsScreenState extends State<StepsScreen> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           mainAxisAlignment: MainAxisAlignment.start,
                           children: <Widget>[
-                            Text("Steps",
+                            Text(AppLocalizations.of(context)!.steps,
                                 style: TextStyle(
                                     fontSize: 25,
                                     fontWeight: FontWeight.w900,
@@ -185,7 +189,7 @@ class _StepsScreenState extends State<StepsScreen> {
 
                                 SizedBox(width: 10),
 
-                                Text("steps",
+                                Text(AppLocalizations.of(context)!.stepsUnit,
                                     style: TextStyle(
                                         fontSize: 20,
                                         color: Colors.white
@@ -231,7 +235,7 @@ class _StepsScreenState extends State<StepsScreen> {
                                   shape: BoxShape.circle
                               ),
                             ),
-                            Text("Walk"),
+                            Text(AppLocalizations.of(context)!.walk),
                             Container(
                               margin: EdgeInsets.only(left: 10.0, right: 10.0),
                               width: 10,
@@ -241,7 +245,7 @@ class _StepsScreenState extends State<StepsScreen> {
                                   shape: BoxShape.circle
                               ),
                             ),
-                            Text("Run"),
+                            Text(AppLocalizations.of(context)!.run),
                           ],
                         ),
                         SizedBox(height: 20),
@@ -337,43 +341,43 @@ class _StepsScreenState extends State<StepsScreen> {
                       switch(index) {
                         case 0:
                           return GridItem(
-                              status: "Distance",
-                              time: "Today",
+                              status: AppLocalizations.of(context)!.distance,
+                              time: AppLocalizations.of(context)!.today,
                               value: distanceKm.toStringAsFixed(2),
-                              unit: "km",
+                              unit: AppLocalizations.of(context)!.km,
                               color: Colors.blueAccent,
                               image: null,
-                              remarks: "Good"
+                              remarks: AppLocalizations.of(context)!.good
                           );
                         case 1:
                           return GridItem(
-                              status: "Calories",
-                              time: "Burned",
+                              status: AppLocalizations.of(context)!.calories,
+                              time: AppLocalizations.of(context)!.burned,
                               value: totalKcal.toStringAsFixed(0),
-                              unit: "kcal",
+                              unit: AppLocalizations.of(context)!.kcal,
                               color: Constants.darkOrange,
                               image: null,
-                              remarks: "Avg"
+                              remarks: AppLocalizations.of(context)!.avg
                           );
                         case 2:
                           return GridItem(
-                              status: "Pace",
+                              status: AppLocalizations.of(context)!.pace,
                               time: "",
                               value: "10.5",
-                              unit: "min/km",
+                              unit: AppLocalizations.of(context)!.minKm,
                               color: Constants.darkOrange,
                               image: AssetImage("assets/icons/Walking.png"),
-                              remarks: "Active"
+                              remarks: AppLocalizations.of(context)!.active
                           );
                         case 3:
                           return GridItem(
-                              status: "Goal",
+                              status: AppLocalizations.of(context)!.goal,
                               time: "",
                               value: "10k",
-                              unit: "steps",
+                              unit: AppLocalizations.of(context)!.stepsUnit,
                               color: Constants.darkOrange,
                               image: AssetImage("assets/icons/Battery.png"),
-                              remarks: "On track"
+                              remarks: AppLocalizations.of(context)!.onTrack
                           );
                         default:
                           return Container();

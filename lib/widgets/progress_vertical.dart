@@ -1,6 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:mediapp/utils/const.dart';
+import 'package:medical_app/utils/const.dart';
 
 class ProgressVertical extends StatelessWidget {
   final int value;

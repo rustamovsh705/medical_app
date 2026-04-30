@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:mediapp/utils/const.dart';
+import 'package:medical_app/utils/const.dart';
 
 class GridItem extends StatelessWidget {
   final String status;

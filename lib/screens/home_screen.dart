@@ -1,17 +1,18 @@
 import 'package:flutter/material.dart';
-import 'package:mediapp/utils/const.dart';
-import 'package:mediapp/widgets/card_items.dart';
-import 'package:mediapp/widgets/card_main.dart';
-import 'package:mediapp/widgets/card_section.dart';
-import 'package:mediapp/widgets/custom_clipper.dart';
-import 'package:mediapp/models/medication.dart';
-import 'package:mediapp/utils/storage_service.dart';
-import 'package:mediapp/screens/add_medication_screen.dart';
-import 'package:mediapp/screens/steps_screen.dart';
-import 'package:mediapp/screens/profile_form_screen.dart';
+import 'package:medical_app/utils/const.dart';
+import 'package:medical_app/widgets/card_items.dart';
+import 'package:medical_app/widgets/card_main.dart';
+import 'package:medical_app/widgets/card_section.dart';
+import 'package:medical_app/widgets/custom_clipper.dart';
+import 'package:medical_app/models/medication.dart';
+import 'package:medical_app/utils/storage_service.dart';
+import 'package:medical_app/screens/add_medication_screen.dart';
+import 'package:medical_app/screens/steps_screen.dart';
+import 'package:medical_app/screens/profile_form_screen.dart';
 import 'dart:async';
 import 'package:pedometer/pedometer.dart';
 import 'package:permission_handler/permission_handler.dart';
+import 'package:medical_app/l10n/app_localizations.dart';
 
 class HomeScreen extends StatefulWidget {
   @override
@@ -142,7 +143,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   children: <Widget>[
                     Expanded(
                       child: Text(
-                        "Good Morning,\nPatient",
+                        AppLocalizations.of(context)!.goodMorning,
                         style: TextStyle(
                           fontSize: 25,
                           fontWeight: FontWeight.w900,
@@ -177,24 +178,24 @@ class _HomeScreenState extends State<HomeScreen> {
                     children: <Widget>[
                       CardMain(
                         image: AssetImage('assets/icons/Walking.png'),
-                        title: "Steps",
+                        title: AppLocalizations.of(context)!.steps,
                         value: _steps,
-                        unit: "steps",
+                        unit: AppLocalizations.of(context)!.stepsUnit,
                         color: Constants.lightBlue,
                         destination: StepsScreen(steps: _steps),
                       ),
                       CardMain(
                         image: AssetImage('assets/icons/heartbeat.png'),
-                        title: "Hearbeat",
+                        title: AppLocalizations.of(context)!.heartbeat,
                         value: "66",
-                        unit: "bpm",
+                        unit: AppLocalizations.of(context)!.bpm,
                         color: Constants.lightGreen,
                       ),
                       CardMain(
                         image: AssetImage('assets/icons/blooddrop.png'),
-                        title: "Blood Pressure",
+                        title: AppLocalizations.of(context)!.bloodPressure,
                         value: "66/123",
-                        unit: "mmHg",
+                        unit: AppLocalizations.of(context)!.mmHg,
                         color: Constants.lightYellow,
                       ),
                     ],
@@ -208,7 +209,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                      "YOUR DAILY MEDICATIONS",
+                      AppLocalizations.of(context)!.dailyMedications,
                       style: TextStyle(
                         color: Constants.textPrimary,
                         fontSize: 13,
@@ -261,7 +262,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
                 // Scheduled Activities
                 Text(
-                  "SCHEDULED ACTIVITIES",
+                  AppLocalizations.of(context)!.scheduledActivities,
                   style: TextStyle(
                     color: Constants.textPrimary,
                     fontSize: 13,
@@ -279,17 +280,17 @@ class _HomeScreenState extends State<HomeScreen> {
                     children: <Widget>[
                       CardItems(
                         image: Image.asset('assets/icons/Walking.png'),
-                        title: "Walking",
+                        title: AppLocalizations.of(context)!.walking,
                         value: _steps,
-                        unit: "steps",
+                        unit: AppLocalizations.of(context)!.stepsUnit,
                         color: Constants.lightYellow,
                         progress: _stepProgress,
                       ),
                       CardItems(
                         image: Image.asset('assets/icons/Swimming.png'),
-                        title: "Swimming",
+                        title: AppLocalizations.of(context)!.swimming,
                         value: "30",
-                        unit: "mins",
+                        unit: AppLocalizations.of(context)!.mins,
                         color: Constants.lightBlue,
                         progress: 0,
                       ),

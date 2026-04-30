@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:mediapp/utils/const.dart';
-import 'package:mediapp/utils/storage_service.dart';
-import 'package:mediapp/widgets/custom_clipper.dart';
+import 'package:medical_app/utils/const.dart';
+import 'package:medical_app/utils/storage_service.dart';
+import 'package:medical_app/widgets/custom_clipper.dart';
+import 'package:medical_app/l10n/app_localizations.dart';
+import 'package:medical_app/main.dart';
 
 class ProfileFormScreen extends StatefulWidget {
   @override
@@ -25,6 +27,15 @@ class _ProfileFormScreenState extends State<ProfileFormScreen> {
       _heightController.text = data['height']?.toStringAsFixed(0) ?? '';
       _weightController.text = data['weight']?.toStringAsFixed(0) ?? '';
     });
+  }
+
+  void _changeLanguage(String? languageCode) async {
+    if (languageCode != null) {
+      await StorageService.saveLocale(languageCode);
+      if (mounted) {
+        MyApp.setLocale(context, Locale(languageCode));
+      }
+    }
   }
 
   Future<void> _saveData() async {
@@ -108,7 +119,7 @@ class _ProfileFormScreenState extends State<ProfileFormScreen> {
                       mainAxisAlignment: MainAxisAlignment.start,
                       children: <Widget>[
                         Text(
-                          "Profile Data",
+                        AppLocalizations.of(context)!.profileData,
                           style: TextStyle(
                             fontSize: 25,
                             fontWeight: FontWeight.w900,
@@ -117,7 +128,7 @@ class _ProfileFormScreenState extends State<ProfileFormScreen> {
                         ),
                         SizedBox(height: 10),
                         Text(
-                          "Update your info",
+                          AppLocalizations.of(context)!.updateInfo,
                           style: TextStyle(
                             fontSize: 16,
                             color: Colors.white,
@@ -144,19 +155,19 @@ class _ProfileFormScreenState extends State<ProfileFormScreen> {
                             controller: _heightController,
                             keyboardType: TextInputType.number,
                             decoration: InputDecoration(
-                              labelText: 'Height (cm)',
+                              labelText: AppLocalizations.of(context)!.height,
                               border: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(10.0),
                               ),
                               prefixIcon: Icon(Icons.height, color: Constants.lightBlue),
                             ),
                             validator: (value) {
-                              if (value == null || value.isEmpty) {
-                                return 'Please enter your height';
-                              }
-                              if (double.tryParse(value) == null) {
-                                return 'Please enter a valid number';
-                              }
+                               if (value == null || value.isEmpty) {
+                                 return AppLocalizations.of(context)!.enterHeight;
+                               }
+                               if (double.tryParse(value) == null) {
+                                 return AppLocalizations.of(context)!.enterValidNumber;
+                               }
                               return null;
                             },
                           ),
@@ -165,21 +176,47 @@ class _ProfileFormScreenState extends State<ProfileFormScreen> {
                             controller: _weightController,
                             keyboardType: TextInputType.number,
                             decoration: InputDecoration(
-                              labelText: 'Weight (kg)',
+                              labelText: AppLocalizations.of(context)!.weight,
                               border: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(10.0),
                               ),
                               prefixIcon: Icon(Icons.monitor_weight, color: Constants.lightBlue),
                             ),
                             validator: (value) {
-                              if (value == null || value.isEmpty) {
-                                return 'Please enter your weight';
-                              }
-                              if (double.tryParse(value) == null) {
-                                return 'Please enter a valid number';
-                              }
+                               if (value == null || value.isEmpty) {
+                                 return AppLocalizations.of(context)!.enterWeight;
+                               }
+                               if (double.tryParse(value) == null) {
+                                 return AppLocalizations.of(context)!.enterValidNumber;
+                               }
                               return null;
                             },
+                          ),
+                          SizedBox(height: 20),
+                          DropdownButtonFormField<String>(
+                            value: Localizations.localeOf(context).languageCode,
+                            decoration: InputDecoration(
+                              labelText: AppLocalizations.of(context)!.selectLanguage,
+                              border: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(10.0),
+                              ),
+                              prefixIcon: Icon(Icons.language, color: Constants.lightBlue),
+                            ),
+                            items: [
+                              DropdownMenuItem(
+                                value: 'en',
+                                child: Text(AppLocalizations.of(context)!.english),
+                              ),
+                              DropdownMenuItem(
+                                value: 'uz',
+                                child: Text(AppLocalizations.of(context)!.uzbek),
+                              ),
+                              DropdownMenuItem(
+                                value: 'ru',
+                                child: Text(AppLocalizations.of(context)!.russian),
+                              ),
+                            ],
+                            onChanged: _changeLanguage,
                           ),
                           SizedBox(height: 30),
                           ElevatedButton(
@@ -192,7 +229,7 @@ class _ProfileFormScreenState extends State<ProfileFormScreen> {
                               ),
                             ),
                             child: Text(
-                              'Save Data',
+                              AppLocalizations.of(context)!.saveData,
                               style: TextStyle(
                                 fontSize: 16,
                                 fontWeight: FontWeight.bold,

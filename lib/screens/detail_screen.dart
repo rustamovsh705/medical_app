@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:mediapp/utils/const.dart';
-import 'package:mediapp/widgets/custom_clipper.dart';
-import 'package:mediapp/widgets/grid_item.dart';
-import 'package:mediapp/widgets/progress_vertical.dart';
+import 'package:medical_app/utils/const.dart';
+import 'package:medical_app/widgets/custom_clipper.dart';
+import 'package:medical_app/widgets/grid_item.dart';
+import 'package:medical_app/widgets/progress_vertical.dart';
 
 class DetailScreen extends StatelessWidget {
 
